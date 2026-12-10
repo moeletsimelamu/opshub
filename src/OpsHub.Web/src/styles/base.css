@@ -32,32 +32,36 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
 h1 {
   font-size: var(--text-xl);
   line-height: var(--leading-xl);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.01em;
+  font-weight: var(--weight-bold);
 }
 
 h2 {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  font-weight: var(--weight-semibold);
 }
 
 h3 {
   font-size: var(--text-md);
   line-height: var(--leading-md);
-  font-weight: var(--weight-semibold);
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-link-hover);
 }
 
 button,
@@ -83,9 +87,15 @@ code,
   font-variant-numeric: tabular-nums;
 }
 
-/* Visible, consistent focus for keyboard users (DESIGN.md §8). */
+::selection {
+  background: var(--color-hivis);
+  color: var(--color-rail);
+}
+
+/* Visible, consistent focus for keyboard users (DESIGN.md §8). Ink on light surfaces,
+   hi-vis on the rail and in the dark theme: --color-focus changes with the surface. */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -112,9 +122,11 @@ code,
   top: var(--space-3);
   z-index: 100;
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 2px solid var(--color-primary);
+  background: var(--color-action);
+  border: 1px solid var(--color-action-border);
   border-radius: var(--radius-md);
+  color: var(--color-action-text);
+  font-weight: var(--weight-semibold);
   transform: translateY(-200%);
 }
 
@@ -127,6 +139,7 @@ code,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

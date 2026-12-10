@@ -13,12 +13,12 @@
     >
       <app-icon [name]="menuOpen() ? 'x' : 'menu'" [size]="20" />
     </button>
-    <a [routerLink]="session.homeUrl()" class="wordmark"><span class="mark" aria-hidden="true"></span>OpsHub</a>
+    <a [routerLink]="session.homeUrl()" class="wordmark"><app-brand-mark [size]="24" />OpsHub</a>
   </header>
 
   <nav id="sidebar" #sidebar class="sidebar" aria-label="Main">
     <div class="brand">
-      <a routerLink="/tickets" class="wordmark"><span class="mark" aria-hidden="true"></span>OpsHub</a>
+      <a routerLink="/tickets" class="wordmark"><app-brand-mark [size]="28" />OpsHub</a>
       <p class="org">Marula Logistics service desk</p>
     </div>
 
@@ -69,8 +69,14 @@
           <span class="role">{{ roleLabel() }}<span class="sr-only"> (your account)</span></span>
         </span>
       </a>
-      <button type="button" class="btn btn-ghost sign-out" [disabled]="signingOut()" (click)="signOut()">
-        <app-icon name="log-out" /> Sign out
+      <!-- A toggle button: its name stays "Dark theme" and aria-pressed says whether it is on. -->
+      <button type="button" class="rail-button theme-toggle" [attr.aria-pressed]="theme.theme() === 'dark'" (click)="theme.toggle()">
+        <app-icon name="moon" />
+        <span class="rail-button-label">Dark theme</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="rail-button" [disabled]="signingOut()" (click)="signOut()">
+        <app-icon name="log-out" /> <span class="rail-button-label">Sign out</span>
       </button>
     </div>
   </nav>

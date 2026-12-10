@@ -142,7 +142,7 @@ h1 {
 
 .comment.internal {
   background: var(--color-warning-soft);
-  border-color: #ecd3a6;
+  border-color: var(--color-border-strong);
 }
 
 .avatar {

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <title>OpsHub: the Marula Logistics service desk, a portfolio project with fictional data</title>
+  <rect width="1280" height="640" fill="#0E141B"/>
+
+  <!-- Road network: depots linked by roads (decoration) -->
+  <g fill="none" stroke="#2B3A4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M760 70v90h140l80 80h160l80-80"/>
+    <path d="M760 160v220h380v-140"/>
+    <path d="M980 240l-80 80v60"/>
+    <path d="M760 380l80 80v60h220V380"/>
+    <path d="M700 520h140"/>
+    <path d="M1140 380l80 80v110"/>
+    <path d="M1060 520l60 60"/>
+  </g>
+  <g fill="#0E141B" stroke="#9AA7B8" stroke-width="3">
+    <rect x="754" y="154" width="12" height="12" rx="2"/>
+    <rect x="894" y="154" width="12" height="12" rx="2"/>
+    <rect x="974" y="234" width="12" height="12" rx="2"/>
+    <rect x="1134" y="234" width="12" height="12" rx="2"/>
+    <rect x="754" y="374" width="12" height="12" rx="2"/>
+    <rect x="894" y="374" width="12" height="12" rx="2"/>
+    <rect x="1214" y="454" width="12" height="12" rx="2"/>
+  </g>
+
+  <!-- The dispatch route: from a depot (filled) to the hub (ring), as in the mark -->
+  <path d="M840 520h220V380h66" fill="none" stroke="#C8F031" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="840" cy="520" r="11" fill="#C8F031"/>
+  <circle cx="1140" cy="380" r="14" fill="#0E141B" stroke="#C8F031" stroke-width="7"/>
+
+  <!-- Mark and name -->
+  <g transform="translate(96 132) scale(2.5)">
+    <circle cx="10" cy="22" r="4.5" fill="#C8F031"/>
+    <path d="M10 22v-5.5a6.5 6.5 0 0 1 6.5-6.5h1" fill="none" stroke="#C8F031" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="22" cy="10" r="4" fill="none" stroke="#C8F031" stroke-width="3"/>
+  </g>
+  <g font-family="'Archivo Variable', Archivo, 'Segoe UI', sans-serif">
+    <text x="92" y="320" font-size="104" font-weight="700" letter-spacing="-1.6" fill="#FFFFFF">OpsHub</text>
+    <text x="96" y="378" font-size="32" font-weight="500" fill="#D5DCE5">The Marula Logistics service desk</text>
+    <text x="96" y="520" font-size="22" font-weight="500" fill="#9AA7B8">Portfolio project with fictional data</text>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72">
+  <title>OpsHub, the Marula Logistics service desk</title>
+  <rect width="360" height="72" fill="#0E141B"/>
+  <g transform="translate(12 12) scale(1.5)"><circle cx="10" cy="22" r="4.5" fill="#C8F031"/><path d="M10 22v-5.5a6.5 6.5 0 0 1 6.5-6.5h1" fill="none" stroke="#C8F031" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="10" r="4" fill="none" stroke="#C8F031" stroke-width="3"/></g>
+  <text x="76" y="38" font-family="'Archivo Variable', Archivo, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="-0.4" fill="#FFFFFF">OpsHub</text>
+  <text x="77" y="58" font-family="'Archivo Variable', Archivo, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#9AA7B8">Marula Logistics service desk</text>
+</svg>

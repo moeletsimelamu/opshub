@@ -5,23 +5,26 @@ import { filter } from 'rxjs';
 
 import { ROLE_LABELS } from '../core/api/models';
 import { SessionService } from '../core/auth/session.service';
+import { ThemeService } from '../core/theme';
+import { BrandMark } from '../shared/ui/brand-mark';
 import { Icon } from '../shared/ui/icon';
 import { ToastHost } from '../shared/ui/toast-host';
 
 /**
- * The signed-in frame: sidebar navigation on wide screens, a top bar with a drawer on
- * narrow ones (DESIGN.md §6–7). Navigation items depend on the role, and only link to
- * screens that exist.
+ * The signed-in frame: a dark navigation rail on wide screens, a dark top bar with a drawer
+ * on narrow ones (DESIGN.md §6–7). Navigation items depend on the role, and only link to
+ * screens that exist. The account block holds the theme toggle, so phones reach it in the drawer.
  */
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, ToastHost],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BrandMark, Icon, ToastHost],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
 })
 export class Shell {
   protected readonly session = inject(SessionService);
+  protected readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
 
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');

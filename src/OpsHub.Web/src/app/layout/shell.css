@@ -9,7 +9,15 @@
   display: none;
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- The rail: tarmac in both themes ---------- */
+
+.sidebar,
+.topbar {
+  /* Focus turns hi-vis on the dark surfaces (14.1:1 on the rail). */
+  --color-focus: var(--color-hivis);
+  background: var(--color-rail);
+  color: var(--color-rail-text);
+}
 
 .sidebar {
   position: sticky;
@@ -18,10 +26,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-5) var(--space-4);
-  background: var(--color-surface-sunken);
-  border-right: 1px solid var(--color-border);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  border-right: 1px solid var(--color-rail-line); /* keeps the rail apart from the dark canvas */
   overflow-y: auto;
+  scrollbar-color: var(--color-rail-line) transparent;
 }
 
 .brand {
@@ -33,43 +41,28 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--color-text);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.01em;
+  gap: var(--space-3);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
   text-decoration: none;
 }
 
-/* A parcel-label mark: a square with a rule through it, echoing the favicon. */
-.mark {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid var(--color-primary);
-  border-radius: 3px;
-}
-
-.mark::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2.5px;
-  margin-top: -1.25px;
-  background: var(--color-primary);
+.wordmark:hover {
+  color: #fff;
 }
 
 .org {
-  color: var(--color-text-subtle);
+  padding-left: 40px; /* aligns under the name, past the 28px mark and its gap */
+  color: var(--color-rail-muted);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  padding-left: 26px;
 }
 
 .new-ticket {
   width: 100%;
+  min-height: 40px;
 }
 
 .nav {
@@ -81,64 +74,87 @@
 }
 
 .nav a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 36px;
+  min-height: 40px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--color-rail-muted);
+  font-size: var(--text-md);
   font-weight: var(--weight-medium);
   text-decoration: none;
 }
 
 .nav a:hover {
-  background: rgb(29 28 26 / 0.05);
-  color: var(--color-text);
+  background: var(--color-rail-raised);
+  color: var(--color-rail-text);
 }
 
+/* Active: raised, brighter, and a hi-vis bar on the left edge. aria-current says it too. */
 .nav a.active {
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: inset 3px 0 0 var(--color-primary);
+  background: var(--color-rail-raised);
+  color: #fff;
+  font-weight: var(--weight-semibold);
 }
+
+.nav a.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--color-hivis);
+}
+
+.nav a.active app-icon {
+  color: var(--color-hivis);
+}
+
+/* ---------- Account block ---------- */
 
 .account {
   margin-top: auto;
   display: grid;
-  gap: var(--space-2);
+  gap: 2px;
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-rail-line);
 }
 
 .who {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  margin-bottom: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--radius-md);
-  color: var(--color-text);
+  color: var(--color-rail-text);
   text-decoration: none;
 }
 
 .who:hover,
 .who.active {
-  background: rgb(29 28 26 / 0.05);
-  color: var(--color-text);
+  background: var(--color-rail-raised);
+  color: #fff;
 }
 
+/* Initials on a neutral circle: never a colour per person. */
 .avatar {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   flex: none;
   border-radius: 50%;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  background: var(--color-rail-raised);
+  box-shadow: inset 0 0 0 1px var(--color-rail-line);
+  color: var(--color-rail-text);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
 }
 
 .who-text {
@@ -151,26 +167,76 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
 }
 
+/* 7.6:1 on the rail, 5.9:1 on the raised hover shade. */
 .role {
-  color: var(--color-text-subtle);
+  color: var(--color-rail-muted);
   font-size: var(--text-xs);
 }
 
-/* On the hover/active shade the subtle grey drops to 4.2:1, below WCAG AA's 4.5:1 for small
-   text; the muted grey keeps it above. Found by the automated accessibility check. */
-.who:hover .role,
-.who.active .role {
-  color: var(--color-text-muted);
+.rail-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-rail-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
 }
 
-.sign-out {
-  justify-content: flex-start;
-  width: 100%;
-  padding: 0 var(--space-2);
-  color: var(--color-text-muted);
+.rail-button:hover:not(:disabled) {
+  background: var(--color-rail-raised);
+  color: var(--color-rail-text);
+}
+
+.rail-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.rail-button-label {
+  flex: 1;
+}
+
+/* The switch is a picture of the state; aria-pressed on the button is what's announced. */
+.switch {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex: none;
+  border: 1.5px solid var(--color-rail-muted);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-rail-muted);
+  transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.theme-toggle[aria-pressed='true'] .switch {
+  border-color: var(--color-hivis);
+}
+
+.theme-toggle[aria-pressed='true'] .switch::after {
+  background: var(--color-hivis);
+  transform: translateX(12px);
 }
 
 main {
@@ -181,7 +247,7 @@ main:focus {
   outline: none;
 }
 
-/* ---------- Narrow screens: top bar + drawer (DESIGN.md §7) ---------- */
+/* ---------- Narrow screens: dark top bar + drawer (DESIGN.md §7) ---------- */
 
 @media (max-width: 959px) {
   .frame {
@@ -196,10 +262,14 @@ main:focus {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 56px;
+    height: var(--topbar-height);
     padding: 0 var(--space-2);
-    background: var(--color-surface-sunken);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-rail-line);
+  }
+
+  .topbar .wordmark {
+    font-size: var(--text-lg);
+    gap: var(--space-2);
   }
 
   .menu-button {
@@ -210,17 +280,21 @@ main:focus {
     border: 0;
     border-radius: var(--radius-md);
     background: none;
-    color: var(--color-text);
+    color: var(--color-rail-text);
     cursor: pointer;
+  }
+
+  .menu-button:hover {
+    background: var(--color-rail-raised);
   }
 
   .sidebar {
     position: fixed;
-    top: 56px;
+    top: var(--topbar-height);
     left: 0;
     z-index: 30;
     width: min(300px, 85vw);
-    height: calc(100dvh - 56px);
+    height: calc(100dvh - var(--topbar-height));
     transform: translateX(-100%);
     visibility: hidden;
     transition: transform var(--duration-base) var(--ease-out), visibility 0s linear var(--duration-base);
@@ -240,9 +314,14 @@ main:focus {
   .menu-open .scrim {
     display: block;
     position: fixed;
-    inset: 56px 0 0 0;
+    inset: var(--topbar-height) 0 0 0;
     z-index: 25;
     border: 0;
-    background: rgb(29 28 26 / 0.3);
+    background: var(--color-scrim);
+  }
+
+  .nav a,
+  .rail-button {
+    min-height: 44px; /* touch targets */
   }
 }
