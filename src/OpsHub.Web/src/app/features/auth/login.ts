@@ -7,11 +7,12 @@ import { PasswordResetService } from '../../core/auth/password-reset.service';
 import { SessionService } from '../../core/auth/session.service';
 import { FieldError, focusFirstInvalid, isInvalid } from '../../shared/ui/field-error';
 import { Icon } from '../../shared/ui/icon';
+import { AuthFrame } from './auth-frame';
 
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, FieldError, Icon],
+  imports: [ReactiveFormsModule, RouterLink, AuthFrame, FieldError, Icon],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

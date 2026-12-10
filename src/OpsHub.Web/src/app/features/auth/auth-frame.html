@@ -1,0 +1,55 @@
+<header class="brand-panel">
+  <p class="lockup">
+    <app-brand-mark [size]="32" />
+    <span class="lockup-text">
+      <span class="wordmark">OpsHub</span>
+      <span class="org">Marula Logistics service desk</span>
+    </span>
+  </p>
+
+  <!-- A road map of depots: one route runs from a depot (filled node) to the hub (ring),
+       as in the mark. -->
+  <svg class="route-map" viewBox="0 0 440 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="auth-depot" d="M-12 8V-3L0-10l12 7V8ZM-4 8V1h8v7" />
+    </defs>
+    <g class="road">
+      <path d="M20 80h180l60 60h160" />
+      <path d="M120 30v250l60 60h240" />
+      <path d="M260 140v200" />
+      <path d="M360 50v290" />
+      <path d="M120 240h240" />
+      <path d="M200 80V30" />
+      <path d="M40 200h80" />
+    </g>
+    <g class="junction">
+      <rect x="115" y="75" width="10" height="10" rx="2" />
+      <rect x="195" y="75" width="10" height="10" rx="2" />
+      <rect x="255" y="135" width="10" height="10" rx="2" />
+      <rect x="355" y="135" width="10" height="10" rx="2" />
+      <rect x="255" y="235" width="10" height="10" rx="2" />
+      <rect x="255" y="335" width="10" height="10" rx="2" />
+      <rect x="355" y="335" width="10" height="10" rx="2" />
+    </g>
+    <g class="depot">
+      <use href="#auth-depot" x="20" y="80" />
+      <use href="#auth-depot" x="200" y="30" />
+      <use href="#auth-depot" x="120" y="30" />
+      <use href="#auth-depot" x="360" y="50" />
+      <use href="#auth-depot" x="420" y="140" />
+      <use href="#auth-depot" x="420" y="340" />
+    </g>
+    <path class="route" d="M40 200h80v40h229" />
+    <circle class="origin" cx="40" cy="200" r="9" />
+    <circle class="hub" cx="360" cy="240" r="11" />
+  </svg>
+
+  <p class="tagline">IT and facilities support for every depot, warehouse and office.</p>
+</header>
+
+<main class="auth-main">
+  <div class="auth-column">
+    <ng-content />
+  </div>
+  <ng-content select="[authFootnote]" />
+</main>

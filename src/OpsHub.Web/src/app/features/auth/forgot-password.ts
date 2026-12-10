@@ -6,12 +6,13 @@ import { ApiError } from '../../core/api/api-error';
 import { PasswordResetService } from '../../core/auth/password-reset.service';
 import { FieldError, focusFirstInvalid, isInvalid } from '../../shared/ui/field-error';
 import { Icon } from '../../shared/ui/icon';
+import { AuthFrame } from './auth-frame';
 
 /** Asks for a reset link. Shows the same confirmation whether or not the address has an account. */
 @Component({
   selector: 'app-forgot-password',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, FieldError, Icon],
+  imports: [ReactiveFormsModule, RouterLink, AuthFrame, FieldError, Icon],
   templateUrl: './forgot-password.html',
   styleUrl: './login.css',
 })

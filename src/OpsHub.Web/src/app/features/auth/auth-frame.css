@@ -1,0 +1,157 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(360px, 42%) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+/* ---------- Brand panel: tarmac in both themes ---------- */
+
+.brand-panel {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-7);
+  border-right: 1px solid var(--color-rail-line); /* keeps the panel apart from a dark form side */
+  background: var(--color-rail);
+  color: var(--color-rail-text);
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lockup-text {
+  display: grid;
+}
+
+.wordmark {
+  color: #fff;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.1;
+}
+
+/* 7.6:1 on the panel */
+.org {
+  color: var(--color-rail-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.route-map {
+  align-self: center;
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+}
+
+.road path {
+  fill: none;
+  stroke: var(--color-rail-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.junction rect {
+  fill: var(--color-rail);
+  stroke: var(--color-rail-muted);
+  stroke-width: 2;
+}
+
+.depot use {
+  fill: var(--color-rail-raised);
+  stroke: var(--color-rail-muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.route {
+  fill: none;
+  stroke: var(--color-hivis);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.origin {
+  fill: var(--color-hivis);
+}
+
+.hub {
+  fill: var(--color-rail);
+  stroke: var(--color-hivis);
+  stroke-width: 6;
+}
+
+/* 13.4:1 on the panel */
+.tagline {
+  max-width: 26ch;
+  color: var(--color-rail-text);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-lg);
+}
+
+/* ---------- The form side ---------- */
+
+.auth-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--gutter) var(--space-5);
+  background: var(--color-surface);
+}
+
+.auth-column {
+  align-self: center;
+  width: min(400px, 100%);
+}
+
+/* ---------- Narrow screens: the panel becomes a slim header bar ---------- */
+
+@media (max-width: 959px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .brand-panel {
+    position: static;
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--color-rail-line);
+  }
+
+
+  .wordmark {
+    font-size: var(--text-lg);
+  }
+
+  .org {
+    display: none;
+  }
+
+  .route-map,
+  .tagline {
+    display: none;
+  }
+
+  .auth-main {
+    padding-top: var(--space-6);
+  }
+
+  .auth-column {
+    align-self: start;
+  }
+}

@@ -6,6 +6,7 @@ import { ApiError } from '../../core/api/api-error';
 import { PasswordResetService } from '../../core/auth/password-reset.service';
 import { FieldError, focusFirstInvalid, isInvalid } from '../../shared/ui/field-error';
 import { Icon } from '../../shared/ui/icon';
+import { AuthFrame } from './auth-frame';
 
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
   const password = group.get('newPassword')?.value;
@@ -17,7 +18,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-reset-password',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, FieldError, Icon],
+  imports: [ReactiveFormsModule, RouterLink, AuthFrame, FieldError, Icon],
   templateUrl: './reset-password.html',
   styleUrl: './login.css',
 })

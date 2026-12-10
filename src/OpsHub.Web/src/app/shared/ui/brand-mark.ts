@@ -8,15 +8,21 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-brand-mark',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'aria-hidden': 'true', style: 'display: inline-flex; flex: none;' },
+  host: { 'aria-hidden': 'true' },
   template: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" [attr.width]="size()" [attr.height]="size()">
     @if (tile()) {
-      <rect width="32" height="32" rx="7" fill="var(--color-rail)" />
+      <rect class="tile" width="32" height="32" rx="7" />
     }
-    <circle cx="10" cy="22" r="4.5" fill="var(--color-hivis)" />
-    <path d="M10 22v-5.5a6.5 6.5 0 0 1 6.5-6.5h1" fill="none" stroke="var(--color-hivis)" stroke-width="3.5" stroke-linecap="round" />
-    <circle cx="22" cy="10" r="4" fill="none" stroke="var(--color-hivis)" stroke-width="3" />
+    <circle class="fill" cx="10" cy="22" r="4.5" />
+    <path class="line" d="M10 22v-5.5a6.5 6.5 0 0 1 6.5-6.5h1" stroke-width="3.5" stroke-linecap="round" />
+    <circle class="line" cx="22" cy="10" r="4" stroke-width="3" />
   </svg>`,
+  styles: `
+    :host { display: inline-flex; flex: none; }
+    .tile { fill: var(--color-rail); }
+    .fill { fill: var(--color-hivis); }
+    .line { fill: none; stroke: var(--color-hivis); }
+  `,
 })
 export class BrandMark {
   readonly size = input(28);
