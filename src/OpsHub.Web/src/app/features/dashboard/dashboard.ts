@@ -5,6 +5,7 @@ import { BehaviorSubject, switchMap } from 'rxjs';
 
 import { Dashboard, STATUS_LABELS, TicketPriority, TicketStatus } from '../../core/api/models';
 import { TicketsApi } from '../../core/api/tickets-api';
+import { SessionService } from '../../core/auth/session.service';
 import { keepPreviousData, toLoadState } from '../../core/load-state';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Icon } from '../../shared/ui/icon';
@@ -44,6 +45,15 @@ export function formatDuration(hours: number): string {
 })
 export class DashboardPage {
   private readonly api = inject(TicketsApi);
+  private readonly session = inject(SessionService);
+
+  /** "Good morning, Sipho": the signed-in person's own first name, by the local clock. */
+  protected readonly greeting = computed(() => {
+    const hour = new Date().getHours();
+    const part = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    const first = this.session.user()?.displayName.split(' ')[0];
+    return first ? `${part}, ${first}.` : `${part}.`;
+  });
 
   private readonly refresh$ = new BehaviorSubject<void>(undefined);
   protected readonly state = toSignal(

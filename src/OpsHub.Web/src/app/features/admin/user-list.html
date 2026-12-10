@@ -13,7 +13,7 @@
     <button type="button" class="btn btn-primary" (click)="openDialog(null)"><app-icon name="plus" /> Add user</button>
   </header>
 
-  <div class="toolbar" role="search">
+  <div class="toolbar" role="search" [class.joined]="!(state().kind === 'error' && !state().data)">
     <div class="search">
       <label for="user-search" class="sr-only">Search users</label>
       <app-icon name="search" class="search-icon" />
@@ -71,8 +71,13 @@
             @for (user of page.items; track user.id) {
               <tr [class.inactive]="!user.isActive">
                 <td>
-                  <span class="name">{{ user.displayName }}</span>
-                  <span class="cell-meta">{{ user.email }}</span>
+                  <span class="who">
+                    <span class="avatar-initials" aria-hidden="true">{{ initials(user.displayName) }}</span>
+                    <span class="who-text">
+                      <span class="name">{{ user.displayName }}</span>
+                      <span class="cell-meta">{{ user.email }}</span>
+                    </span>
+                  </span>
                 </td>
                 <td class="col-role">{{ roleLabels[user.role] }}</td>
                 <td class="col-status">

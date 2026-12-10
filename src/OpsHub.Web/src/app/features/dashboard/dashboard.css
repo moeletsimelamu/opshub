@@ -2,12 +2,9 @@
   gap: var(--space-4);
 }
 
+/* The panels space their own titles. */
 .section-title {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin-bottom: 0;
 }
 
 .quiet {
@@ -49,8 +46,14 @@
 }
 
 .stat.link:hover .stat-label {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: underline;
+}
+
+/* Critical open: a danger edge only while there is something critical (6.6:1 light,
+   7.8:1 dark). The number turns red too, and the note says it in words. */
+.stat.has-critical {
+  box-shadow: inset 3px 0 0 var(--color-danger);
 }
 
 .stat-label {
@@ -59,11 +62,13 @@
   font-weight: var(--weight-medium);
 }
 
+/* The one display size in the app. */
 .stat-value {
-  font-size: 1.75rem;
-  line-height: 2.25rem;
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.01em;
+  margin: var(--space-1) 0;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
 }
 
 .stat-value.attention {
@@ -223,7 +228,7 @@
 }
 
 .recent-link:hover .recent-title {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: underline;
 }
 
@@ -283,8 +288,8 @@
   }
 
   .stat-value {
-    font-size: 1.5rem;
-    line-height: 2rem;
+    font-size: 1.75rem;
+    line-height: 2.25rem;
   }
 
   .chart,

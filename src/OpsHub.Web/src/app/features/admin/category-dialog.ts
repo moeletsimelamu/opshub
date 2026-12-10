@@ -33,7 +33,7 @@ export interface CategoryDialogData {
       width: 18px;
       height: 18px;
       margin: 0;
-      accent-color: var(--color-primary);
+      accent-color: var(--color-text);
     }
     .checkbox strong {
       display: block;

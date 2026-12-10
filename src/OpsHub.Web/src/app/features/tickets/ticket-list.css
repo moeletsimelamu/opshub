@@ -7,43 +7,7 @@
   display: none;
 }
 
-/* ---------- Toolbar: search, filters and sort in one strip ---------- */
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.search {
-  position: relative;
-  flex: 1 1 280px;
-  max-width: 440px;
-}
-
-.search .input {
-  padding-left: 34px;
-}
-
-.search-icon {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-text-subtle);
-  pointer-events: none;
-}
-
-.filter {
-  width: auto;
-  min-width: 150px;
-  font-size: var(--text-sm);
-}
+/* Toolbar, search and filters: components.css. */
 
 /* Wider screens sort with the column headers. */
 .sort-select {
@@ -51,17 +15,6 @@
 }
 
 /* ---------- Table ---------- */
-
-/* clip, not hidden: hidden would make the panel a scroll container and stop the
-   header from sticking to the top of the page. */
-.table-panel {
-  overflow: clip;
-  transition: opacity var(--duration-base) var(--ease-out);
-}
-
-.table-panel.is-refreshing {
-  opacity: 0.6;
-}
 
 .col-ticket {
   width: 44%;
@@ -128,26 +81,6 @@
   padding-block: var(--space-4);
 }
 
-/* ---------- Tablet and up: the toolbar sits on top of the table as one board ---------- */
-
-@media (min-width: 640px) {
-  .toolbar.joined {
-    margin-bottom: calc(-1 * var(--space-4));
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  .toolbar.joined + .table-panel {
-    border-top: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  .toolbar.joined + .table-panel th {
-    border-radius: 0;
-  }
-}
-
 /* ---------- Medium screens: drop the requester column ---------- */
 
 @media (max-width: 1099px) {
@@ -166,16 +99,6 @@
 /* ---------- Phones: each ticket is a card (DESIGN.md §7) ---------- */
 
 @media (max-width: 639px) {
-  .search {
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  .filter {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
   .sort-select {
     display: block;
     flex-basis: 100%;

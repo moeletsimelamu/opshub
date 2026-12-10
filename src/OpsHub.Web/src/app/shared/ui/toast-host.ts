@@ -31,21 +31,28 @@ import { Icon } from './icon';
       gap: var(--space-2);
       width: min(360px, calc(100vw - 2 * var(--space-4)));
     }
+    /* Tarmac in both themes. color-scheme: dark makes the light-dark() tokens inside
+       resolve to their dark values, so the signal colours stay readable on it. */
     .toast {
+      color-scheme: dark;
       display: flex;
       gap: var(--space-3);
       align-items: center;
       padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
-      background: var(--color-text);
-      color: #fff;
-      border-radius: var(--radius-md);
+      background: var(--color-rail);
+      border: 1px solid var(--color-rail-line);
+      color: var(--color-rail-text);
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow-overlay);
       font-size: var(--text-sm);
       line-height: var(--leading-sm);
       animation: enter var(--duration-base) var(--ease-out);
     }
-    .toast[data-tone='success'] app-icon {
-      color: #9fd8a1;
+    .toast > app-icon {
+      color: var(--color-info);
+    }
+    .toast[data-tone='success'] > app-icon {
+      color: var(--color-hivis);
     }
     .message {
       flex: 1;
@@ -56,11 +63,15 @@ import { Icon } from './icon';
       border: 0;
       border-radius: var(--radius-sm);
       background: none;
-      color: #fff;
+      color: var(--color-rail-text);
       cursor: pointer;
     }
     .close:hover {
-      background: rgb(255 255 255 / 0.12);
+      background: var(--color-rail-raised);
+      color: #fff;
+    }
+    .close:focus-visible {
+      outline-color: var(--color-hivis);
     }
     @keyframes enter {
       from { opacity: 0; transform: translateY(6px); }

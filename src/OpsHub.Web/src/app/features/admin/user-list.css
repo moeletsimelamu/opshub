@@ -2,45 +2,17 @@
   gap: var(--space-4);
 }
 
-.toolbar {
+/* Toolbar, search, filters and the table panel: components.css. */
+
+.who {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
   align-items: center;
+  gap: var(--space-3);
 }
 
-.search {
-  position: relative;
-  flex: 1 1 240px;
-  max-width: 360px;
-}
-
-.search .input {
-  padding-left: 34px;
-}
-
-.search-icon {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-text-subtle);
-  pointer-events: none;
-}
-
-.filter {
-  width: auto;
-  min-width: 140px;
-  font-size: var(--text-sm);
-}
-
-.table-panel {
-  overflow: hidden;
-  transition: opacity var(--duration-base) var(--ease-out);
-}
-
-.table-panel.is-refreshing {
-  opacity: 0.6;
+.who-text {
+  display: grid;
+  min-width: 0;
 }
 
 .name {
@@ -93,14 +65,13 @@ tr.inactive .name {
 }
 
 @media (max-width: 639px) {
-  .search {
-    flex-basis: 100%;
-    max-width: none;
+  /* Decoration only: on a phone the name and email need the width. */
+  .who .avatar-initials {
+    display: none;
   }
 
-  .filter {
-    flex: 1 1 0;
-    min-width: 0;
+  .who-text .cell-meta {
+    overflow-wrap: anywhere;
   }
 
   .data-table .col-role {

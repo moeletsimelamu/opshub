@@ -21,6 +21,7 @@ import { StatusTag } from '../../shared/ui/status-tag';
 import { StatusDialog } from './status-dialog';
 import { StatusAction, statusActions } from './ticket-actions';
 import { TimelineItem, buildTimeline } from './timeline';
+import { initials } from '../../shared/initials';
 
 interface TicketView {
   ticket: TicketDetails;
@@ -303,12 +304,5 @@ export class TicketDetail implements HasUnsavedChanges {
     return status ? STATUS_LABELS[status] : '';
   }
 
-  protected initials(name: string): string {
-    return name
-      .split(' ')
-      .map((part) => part[0])
-      .slice(0, 2)
-      .join('')
-      .toUpperCase();
-  }
+  protected readonly initials = initials;
 }

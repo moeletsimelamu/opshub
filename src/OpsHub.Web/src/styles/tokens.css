@@ -61,13 +61,6 @@
   --color-info: light-dark(#1e40af, #9dbbff);
   --color-info-soft: light-dark(#e4ebfb, #172544); /* 7.3 / 7.9 */
 
-  /* Legacy aliases, kept only while the remaining screens move to the tokens above.
-     Removed once nothing uses them (Phase 5 of the redesign). */
-  --color-primary: var(--color-link);
-  --color-primary-hover: var(--color-link-hover);
-  --color-primary-soft: var(--color-surface-sunken);
-  --color-danger-hover: var(--color-danger-fill-hover);
-
   /* ---------- Ticket status tags (text / background; glyphs carry the shape) ---------- */
   --status-open-fg: light-dark(#354052, #c3cedc);
   --status-open-bg: light-dark(#e8ecf2, #1c2633); /* 8.8 / 9.6 */

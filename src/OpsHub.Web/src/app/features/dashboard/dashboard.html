@@ -4,7 +4,7 @@
       <h1>Dashboard</h1>
       <p class="page-subtitle" aria-live="polite">
         @if (data()) {
-          Live figures as of {{ asOf() }}
+          {{ greeting() }} Live figures as of {{ asOf() }}
         } @else {
           &nbsp;
         }
@@ -67,7 +67,7 @@
           <span class="stat-value tabular">{{ d.totals.waitingForRequester }}</span>
           <span class="stat-meta">{{ d.totals.awaitingConfirmation }} resolved, awaiting confirmation</span>
         </div>
-        <a class="stat link" routerLink="/tickets" [queryParams]="{ view: 'active', priority: 'Critical' }">
+        <a class="stat link" routerLink="/tickets" [queryParams]="{ view: 'active', priority: 'Critical' }" [class.has-critical]="d.totals.criticalOpen > 0">
           <span class="stat-label">Critical open</span>
           <span class="stat-value tabular" [class.critical]="d.totals.criticalOpen > 0">{{ d.totals.criticalOpen }}</span>
           <span class="stat-meta">{{ d.totals.criticalOpen === 0 ? 'none right now' : d.totals.criticalOpen === 1 ? 'needs attention first' : 'need attention first' }}</span>

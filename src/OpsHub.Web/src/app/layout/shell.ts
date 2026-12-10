@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { ROLE_LABELS } from '../core/api/models';
 import { SessionService } from '../core/auth/session.service';
 import { ThemeService } from '../core/theme';
+import { initials } from '../shared/initials';
 import { BrandMark } from '../shared/ui/brand-mark';
 import { Icon } from '../shared/ui/icon';
 import { ToastHost } from '../shared/ui/toast-host';
@@ -41,14 +42,7 @@ export class Shell {
     return role ? ROLE_LABELS[role] : '';
   });
 
-  protected readonly initials = computed(() =>
-    (this.session.user()?.displayName ?? '')
-      .split(' ')
-      .map((part) => part[0])
-      .slice(0, 2)
-      .join('')
-      .toUpperCase(),
-  );
+  protected readonly initials = computed(() => initials(this.session.user()?.displayName ?? ''));
 
   constructor() {
     // Mobile menu focus management: opening moves focus into the menu; closing it

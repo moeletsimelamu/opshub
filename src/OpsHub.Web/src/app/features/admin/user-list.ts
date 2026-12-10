@@ -8,6 +8,7 @@ import { UserListParams, UsersApi } from '../../core/api/users-api';
 import { SessionService } from '../../core/auth/session.service';
 import { keepPreviousData, toLoadState } from '../../core/load-state';
 import { ToastService } from '../../core/toast.service';
+import { initials } from '../../shared/initials';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Icon } from '../../shared/ui/icon';
 import { Pagination } from '../../shared/ui/pagination';
@@ -23,6 +24,7 @@ import { UserDialog, UserDialogData } from './user-dialog';
   styleUrl: './user-list.css',
 })
 export class UserList {
+  protected readonly initials = initials;
   private readonly api = inject(UsersApi);
   private readonly dialog = inject(Dialog);
   private readonly toasts = inject(ToastService);
