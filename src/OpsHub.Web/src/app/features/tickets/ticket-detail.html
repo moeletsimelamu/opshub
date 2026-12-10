@@ -80,7 +80,7 @@
     }
 
     @if (actions().length > 0) {
-      <div class="actions" role="group" aria-labelledby="next-step-label" tabindex="-1">
+      <div class="actions dispatch-bar" role="group" aria-labelledby="next-step-label" tabindex="-1">
         <p class="actions-label" id="next-step-label">{{ session.isStaff() ? 'Next step' : 'Your next step' }}</p>
         @for (action of actions(); track action.to) {
           <button
@@ -119,7 +119,7 @@
               @for (item of timeline(); track item.key) {
                 @if (item.kind === 'comment') {
                   <li class="comment" [class.internal]="item.comment.isInternal">
-                    <span class="avatar" [class.staff]="item.comment.authorIsStaff" aria-hidden="true">{{ initials(item.comment.author.displayName) }}</span>
+                    <span class="avatar" aria-hidden="true">{{ initials(item.comment.author.displayName) }}</span>
                     <div class="comment-body">
                       <p class="comment-meta">
                         <span class="author">{{ item.comment.author.displayName }}</span>
@@ -129,14 +129,14 @@
                         <app-relative-time [value]="item.comment.createdAt" />
                       </p>
                       @if (item.comment.isInternal) {
-                        <p class="internal-label"><app-icon name="lock" [size]="12" /> Internal note: not visible to the requester</p>
+                        <p class="internal-label"><app-icon name="lock" [size]="14" /> Internal note: not visible to the requester</p>
                       }
                       <p class="prose">{{ item.comment.body }}</p>
                     </div>
                   </li>
                 } @else if (item.kind === 'status') {
                   <li class="event">
-                    <span class="event-dot" aria-hidden="true"></span>
+                    <span class="event-dot status-dot" aria-hidden="true"></span>
                     <div>
                       <p>
                         <span class="author">{{ item.entry.changedBy.displayName }}</span>

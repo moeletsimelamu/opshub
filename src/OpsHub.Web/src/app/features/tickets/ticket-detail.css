@@ -2,20 +2,6 @@
   gap: var(--space-4);
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  justify-self: start;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.back:hover {
-  color: var(--color-primary);
-}
-
 /* ---------- Header ---------- */
 
 .ticket-header {
@@ -45,27 +31,15 @@ h1 {
   font-size: var(--text-sm);
 }
 
-/* The workflow actions are a labelled section, not a loose row of buttons: in user
-   testing an agent scrolled past them to the comment box and didn't find "Resolve". */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface-sunken);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-primary);
-  border-radius: var(--radius-md);
-}
+/* ---------- Dispatch bar (look in components.css) ---------- */
 
+/* A labelled section, not a loose row of buttons: in user testing an agent scrolled past
+   the actions to the comment box and didn't find "Resolve". */
 .actions-label {
   margin-right: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
 }
 
 .actions:focus {
@@ -77,7 +51,7 @@ h1 {
   align-items: center;
   gap: var(--space-1);
   margin-left: var(--space-2);
-  color: var(--color-text-muted);
+  color: var(--color-rail-muted);
   font-size: var(--text-sm);
 }
 
@@ -96,16 +70,8 @@ h1 {
   min-width: 0;
 }
 
-.section-title {
-  margin-bottom: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.description {
+.description,
+.composer {
   padding: var(--space-4) var(--space-5);
 }
 
@@ -120,9 +86,10 @@ h1 {
   font-size: var(--text-sm);
 }
 
-/* ---------- Timeline ---------- */
+/* ---------- Timeline: stops along one line ---------- */
 
 .timeline {
+  position: relative;
   display: grid;
   gap: var(--space-3);
   margin: 0;
@@ -130,21 +97,62 @@ h1 {
   list-style: none;
 }
 
-.comment {
+/* The line runs down the avatar column; comment cards sit over it. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: calc(var(--space-4) + 15px);
+  width: 2px;
+  background: var(--color-border);
+}
+
+.comment,
+.event {
+  position: relative;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
   gap: var(--space-3);
+}
+
+.comment {
   padding: var(--space-3) var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
+/* Internal notes: warm tint, a 6px hazard stripe on the left edge only (5.8:1 light,
+   9.6:1 dark against the tint), and the words with a lock. The words carry the meaning. */
 .comment.internal {
-  background: var(--color-warning-soft);
+  background: var(--note-tint);
   border-color: var(--color-border-strong);
 }
 
+.comment.internal::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: repeating-linear-gradient(-45deg, var(--note-stripe) 0 4px, transparent 4px 8px);
+}
+
+.internal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.internal-label app-icon {
+  color: var(--note-stripe);
+}
+
+/* Initials on a neutral circle, the same for everyone. */
 .avatar {
   display: grid;
   place-items: center;
@@ -152,14 +160,10 @@ h1 {
   height: 32px;
   border-radius: 50%;
   background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-}
-
-.avatar.staff {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  font-weight: var(--weight-bold);
 }
 
 .comment-body {
@@ -178,32 +182,20 @@ h1 {
 
 .author {
   color: var(--color-text);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   font-size: var(--text-sm);
 }
 
 .role-label {
-  padding: 0 6px;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-weight: var(--weight-medium);
-}
-
-.internal-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-warning);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
 }
 
 .event {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: var(--space-3);
-  padding: 0 var(--space-4);
+  padding: var(--space-1) var(--space-4);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
@@ -215,16 +207,25 @@ h1 {
 
 .event strong {
   color: var(--color-text);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
 }
 
+/* Status changes are rings (like the hub); assignments are small filled stops. */
 .event-dot {
   justify-self: center;
-  width: 9px;
-  height: 9px;
-  margin-top: 4px;
-  border: 2px solid var(--color-border-strong);
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
   border-radius: 50%;
+  background: var(--color-border-strong);
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  border: 2.5px solid var(--color-border-strong);
   background: var(--color-bg);
 }
 
@@ -236,10 +237,6 @@ h1 {
 }
 
 /* ---------- Composer ---------- */
-
-.composer {
-  padding: var(--space-4) var(--space-5);
-}
 
 .composer form {
   display: grid;
@@ -259,26 +256,32 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
+  min-height: 36px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   cursor: pointer;
 }
 
+/* Chosen: an ink outline twice as thick, and a heavier weight. */
 .choice:has(input:checked) {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  border-color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.choice:has(input[value='internal']:checked) {
+  background: var(--note-tint);
 }
 
 .choice input {
-  accent-color: var(--color-primary);
+  accent-color: var(--color-text);
   margin: 0;
 }
 
 .composer .textarea.internal-input {
-  background-color: var(--color-warning-soft);
+  background-color: var(--note-tint);
 }
 
 .composer-actions {
@@ -331,14 +334,13 @@ h1 {
 
 /* ---------- States ---------- */
 
-.loading {
+.loading,
+.skeleton-panel {
   display: grid;
   gap: var(--space-3);
 }
 
 .skeleton-panel {
-  display: grid;
-  gap: var(--space-3);
   padding: var(--space-5);
 }
 
@@ -373,16 +375,13 @@ h1 {
     flex-direction: column;
   }
 
-  .actions .btn {
+  .actions .btn,
+  .composer-actions .btn {
     flex: 1 1 auto;
   }
 
   .actions-label {
     flex-basis: 100%;
-  }
-
-  .composer-actions .btn {
-    flex: 1 1 auto;
   }
 
   .description,
