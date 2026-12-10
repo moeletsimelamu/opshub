@@ -103,7 +103,7 @@
       </table>
 
       @if (state().data?.totalCount === 0) {
-        <app-empty-state heading="No users match these filters" description="Try a different name or email, or clear the filters.">
+        <app-empty-state heading="No users match these filters" description="Try a different name or email, or clear the filters." art="search">
           <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear filters</button>
         </app-empty-state>
       }

@@ -35,7 +35,7 @@ import { TICKET_PRIORITIES, TicketPriority } from '../../core/api/models';
       height: 11px;
     }
     .bar {
-      width: 3px;
+      width: 4px;
       border-radius: 1px;
       background: var(--priority-empty-bar);
     }

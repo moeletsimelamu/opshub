@@ -47,11 +47,18 @@ import { Icon } from './icon';
       gap: var(--space-3);
       align-items: center;
     }
+    .buttons .btn {
+      min-height: 36px;
+    }
     .page {
       line-height: 1;
+      color: var(--color-text);
+      font-weight: var(--weight-medium);
     }
     @media (max-width: 639px) {
       .page { display: none; }
+      .buttons { flex: 1 1 100%; }
+      .buttons .btn { flex: 1; min-height: 44px; }
     }
   `,
 })

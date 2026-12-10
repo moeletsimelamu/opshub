@@ -27,7 +27,7 @@
     }
   </nav>
 
-  <div class="toolbar" role="search">
+  <div class="toolbar" role="search" [class.joined]="!(state().kind === 'error' && !state().data)">
     <div class="search">
       <label for="ticket-search" class="sr-only">Search tickets</label>
       <app-icon name="search" class="search-icon" />
@@ -117,7 +117,7 @@
         <tbody>
           @if (state().data; as page) {
             @for (ticket of page.items; track ticket.id) {
-              <tr>
+              <tr [class.is-critical]="ticket.priority === 'Critical'">
                 <td class="col-ticket">
                   <span class="ref mono">{{ ticket.reference }}</span>
                   <a class="row-link title" [routerLink]="['/tickets', ticket.id]">{{ ticket.title }}</a>
@@ -164,7 +164,7 @@
       }
 
       @if (state().data?.totalCount === 0) {
-        <app-empty-state [heading]="emptyMessage().heading" [description]="emptyMessage().description">
+        <app-empty-state [heading]="emptyMessage().heading" [description]="emptyMessage().description" [art]="hasFilters() ? 'search' : 'clear'">
           @if (hasFilters()) {
             <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear filters</button>
           } @else if (!session.isStaff()) {

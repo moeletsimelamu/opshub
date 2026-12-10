@@ -11,7 +11,7 @@ const SHAPES: Record<TicketStatus, string> = {
 };
 
 /**
- * Ticket status as text + a shape glyph + a tint (DESIGN.md §4). The shape and the word
+ * Ticket status as a pill: text + a shape glyph + a tint (DESIGN.md §4). The shape and the word
  * carry the meaning; colour only reinforces it, so it works for colour-blind users.
  */
 @Component({
@@ -23,8 +23,8 @@ const SHAPES: Record<TicketStatus, string> = {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 8px 2px 6px;
-      border-radius: var(--radius-sm);
+      padding: 2px 10px 2px 8px;
+      border-radius: var(--radius-pill);
       font-size: var(--text-xs);
       line-height: var(--leading-xs);
       font-weight: var(--weight-medium);
