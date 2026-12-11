@@ -31,6 +31,7 @@ export interface UserDialogData {
       line-height: var(--leading-sm);
     }
     .checkbox input {
+      flex: none; /* keeps its 18px when the hint text wraps */
       width: 18px;
       height: 18px;
       margin: 0;

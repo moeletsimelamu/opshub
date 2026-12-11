@@ -551,6 +551,11 @@
   background: var(--color-scrim);
 }
 
+/* The CDK fades its backdrop over 400ms; the app's motion is 150–200ms. */
+.cdk-overlay-backdrop {
+  transition-duration: var(--duration-base);
+}
+
 /* ---------- Filter toolbar over a table (queue, users) ---------- */
 
 .toolbar {

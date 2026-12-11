@@ -4,7 +4,8 @@
 //
 // Usage:  A11Y_PASSWORD='<demo password>' node scripts/a11y-check.mjs <base-url>
 //   e.g.  A11Y_PASSWORD="$DEMO_PASSWORD" node scripts/a11y-check.mjs https://localhost:9443
-// Optional: CHROME=<path to Chrome>; AXE=<path to axe.min.js> (default: the web app's dev dependency).
+// Optional: CHROME=<path to Chrome>; AXE=<path to axe.min.js> (default: the web app's dev dependency);
+// A11Y_COLOR_SCHEME=light|dark to check that theme (default: Chrome's own, which is light).
 //
 // It uses Chrome's own DevTools protocol, so it needs no packages beyond axe-core. Certificate
 // errors are ignored because CI's throwaway proxy has its own local certificate authority; TLS
@@ -17,6 +18,11 @@ import { join } from 'node:path';
 
 const base = process.argv[2]?.replace(/\/$/, '');
 const password = process.env.A11Y_PASSWORD;
+const colorScheme = process.env.A11Y_COLOR_SCHEME;
+if (colorScheme && !['light', 'dark'].includes(colorScheme)) {
+  console.error('A11Y_COLOR_SCHEME must be light or dark.');
+  process.exit(2);
+}
 if (!base || !password) {
   console.error('Usage: A11Y_PASSWORD=<demo password> node scripts/a11y-check.mjs <base-url>');
   process.exit(2);
@@ -142,7 +148,9 @@ const firstTicketLink = `document.querySelector('tbody a.row-link')?.getAttribut
 try {
   await connect();
   await viewport(1280, 900);
-  console.log(`Accessibility check of ${base} (axe-core, all rules)`);
+  // The app follows the system colour scheme until someone picks a theme, so this selects it.
+  if (colorScheme) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: colorScheme }] });
+  console.log(`Accessibility check of ${base} (axe-core, all rules${colorScheme ? `, ${colorScheme} theme` : ''})`);
 
   await send('Network.clearBrowserCookies');
   await go('/login');

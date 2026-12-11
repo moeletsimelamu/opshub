@@ -279,7 +279,7 @@ keep it, which the page and the dialog both say.
 | 640–959px | The rail becomes a top bar with a drawer; sign-in panel becomes a header bar; ticket detail becomes one column with properties above the timeline. |
 | < 640px | Table rows become stacked cards; toolbar and table separate; buttons and inputs 44px high; 16px side gutters. |
 
-Nothing scrolls sideways at any width down to 320px.
+Nothing scrolls sideways at any width down to 320px, and the layout holds at 200% zoom.
 
 ## 8. Accessibility checklist
 
@@ -294,5 +294,6 @@ Nothing scrolls sideways at any width down to 320px.
   inert; both close with Esc and return focus to what opened them.
 - Touch targets at least 24px, and 44px for buttons and inputs on phones.
 - `prefers-reduced-motion` disables transitions.
-- `scripts/a11y-check.mjs` runs axe-core over every screen in CI; the manual NVDA test is in
+- `scripts/a11y-check.mjs` runs axe-core over every screen in CI; `A11Y_COLOR_SCHEME=dark` runs the
+  same check against the dark theme. The manual NVDA test is in
   [SCREEN-READER-TEST.md](SCREEN-READER-TEST.md).
