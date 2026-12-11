@@ -65,7 +65,7 @@ From submission to resolution:
   </tr>
   <tr>
     <td><img src="docs/screenshots/queue.png" alt="Support queue showing the All active view with search, priority and category filters, and sortable columns"></td>
-    <td><img src="docs/screenshots/ticket-staff.png" alt="Ticket detail for staff: the Next step bar, an activity history that starts with the ticket being reported, an internal note, and the assignment panel"></td>
+    <td><img src="docs/screenshots/ticket-staff.png" alt="Ticket detail for staff: the dark Next step bar with Resolve highlighted, an activity history that starts with the ticket being reported, a striped internal note, and the assignment panel"></td>
   </tr>
   <tr>
     <td><em>3. Support triages the queue: views, search, filters and sorting.</em></td>
@@ -80,9 +80,37 @@ From submission to resolution:
     <td><em>Administrators manage accounts and roles.</em></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/screenshots/queue-mobile.png" alt="The queue on a phone: rows become cards and sorting moves into a select" width="260"><br><em>The queue on a phone.</em></td>
+    <td><img src="docs/screenshots/dashboard-dark.png" alt="The staff dashboard in the dark theme"></td>
+    <td><img src="docs/screenshots/ticket-dark.png" alt="The same ticket in the dark theme, with the internal note on a dark amber tint"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><em>The dark theme follows the system setting, or the Dark theme switch in the menu.</em></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/sign-in.png" alt="The sign-in page: a dark panel with the OpsHub lockup and a route map of depots beside the sign-in form, with a note that this is a portfolio demo with fictional data"></td>
+    <td align="center"><img src="docs/screenshots/queue-mobile.png" alt="The queue on a phone: rows become cards and sorting moves into a select" width="260"></td>
+  </tr>
+  <tr>
+    <td><em>Sign in.</em></td>
+    <td><em>The queue on a phone.</em></td>
   </tr>
 </table>
+
+The screenshots are retaken with [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs)
+from a fresh demo database.
+
+## Design
+
+OpsHub has its own identity, **Dispatch**, drawn from a freight yard at night: a dark tarmac rail
+for navigation, one hi-vis colour for the action that moves work forward, and a mark that is a
+single route from a depot to the hub. Status is always a word plus a shape, priority a word plus
+bars, so colour never carries meaning alone, and every colour pair was measured against WCAG 2.2 AA
+in both the light and dark themes. The design system is in [docs/DESIGN.md](docs/DESIGN.md) and the
+brand in [docs/BRAND.md](docs/BRAND.md).
+
+Type is [Archivo](https://github.com/Omnibus-Type/Archivo) by the Archivo Project Authors (Omnibus-Type)
+and [IBM Plex Mono](https://github.com/IBM/plex) by IBM, both under the SIL Open Font License 1.1 and
+self-hosted, so the app makes no third-party requests.
 
 ## Architecture
 
@@ -166,7 +194,7 @@ Full design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Area | Technology |
 |---|---|
 | Backend | .NET 10 (SDK 10.0.401), ASP.NET Core Web API, EF Core 10, SQLite, ASP.NET Core Identity, OpenAPI with Scalar |
-| Frontend | Angular 21.2, TypeScript 5.9, Angular CDK, self-hosted IBM Plex fonts |
+| Frontend | Angular 21.2, TypeScript 5.9, Angular CDK, self-hosted Archivo and IBM Plex Mono fonts |
 | Testing | xUnit v3 with `WebApplicationFactory`, Vitest with jsdom, axe-core in headless Chrome (in CI) |
 | Delivery | Docker (multi-stage build), GitHub Actions |
 
@@ -238,7 +266,7 @@ The script `scripts/Test-SignIn.ps1` walks through the sign-in flow from PowerSh
 # Backend: 63 unit + 179 integration tests
 dotnet test
 
-# Frontend: 63 unit and component tests (no browser needed)
+# Frontend: 68 unit and component tests (no browser needed)
 cd src/OpsHub.Web
 npx ng test --watch=false
 ```
@@ -334,7 +362,8 @@ Settings, a first deployment, a public demo, upgrades, backups and a go-live che
 | Document | Contents |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, data model, security model, API conventions, business rules and the reasoning behind them |
-| [docs/DESIGN.md](docs/DESIGN.md) | Design system (colour, type, spacing, components) and screen designs |
+| [docs/DESIGN.md](docs/DESIGN.md) | Design system (colour, type, spacing, components, light and dark themes) and screen designs |
+| [docs/BRAND.md](docs/BRAND.md) | The Dispatch brand: the mark and its meaning, colours, type, clear space and misuse |
 | [docs/REVIEW.md](docs/REVIEW.md) | Security, accessibility and responsive-design review |
 | [docs/SCREEN-READER-TEST.md](docs/SCREEN-READER-TEST.md) | Manual NVDA test of every screen, with a results template |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production setup, settings, deployment, backups and go-live checklist |
