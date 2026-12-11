@@ -266,7 +266,7 @@ The script `scripts/Test-SignIn.ps1` walks through the sign-in flow from PowerSh
 # Backend: 63 unit + 179 integration tests
 dotnet test
 
-# Frontend: 68 unit and component tests (no browser needed)
+# Frontend: 77 unit and component tests (no browser needed)
 cd src/OpsHub.Web
 npx ng test --watch=false
 ```

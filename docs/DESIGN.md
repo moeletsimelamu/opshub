@@ -110,8 +110,9 @@ edge is visible on white, where lime alone is 1.3:1. Danger buttons are `#B42318
 
 **Priority** is a four-bar meter plus the word. Only High (`#9A4A00` / `#F5A25A`, 6.3:1 / 8.6:1) and
 Critical (`#B42318` / `#FF8A80`) are coloured; Low and Medium use muted text. The number of filled bars
-carries the level for colour-blind readers. Critical rows in the queue also get a 3px edge in the
-Critical colour (6.6:1 / 7.8:1 against the row).
+carries the level for colour-blind readers. Critical tickets that are still active (not Resolved or
+Closed) also get a 3px edge on their queue row or phone card in the Critical colour (6.6:1 / 7.8:1
+against the row).
 
 **Internal notes** have a warm tint (`#FDF3E1` / `#2A2110`; text on it 16.4:1 / 13.5:1) and a 6px
 diagonal hazard stripe on their left edge (`#8A5300` / `#F2C26B`, 5.8:1 / 9.6:1 on the tint). The
@@ -160,7 +161,7 @@ text (descriptions, comments) is capped at **72 characters** per line.
 | **Priority meter** | 4 bars + label; bars only, with an accessible label, in dense layouts. |
 | **Field** | Label above input, optional hint, error below with icon; wires `aria-describedby` and `aria-invalid`. Errors appear after the first submit or when a field is left. |
 | **Data table** | Sticky header in sentence case; whole row is a link (keyboard focusable, and the focused row is shaded); sortable headers are buttons with `aria-sort`. On phones rows become stacked cards. No horizontal scrolling. |
-| **Lanes** | The queue's views as one segmented strip; the current lane is a raised white segment with `aria-current="page"`. |
+| **Lanes** | The queue's views as one segmented strip, separated by dashed lane markings (decoration, hidden beside the current lane); the current lane is a raised white segment with `aria-current="page"`. |
 | **Toolbar** | Search and filters in one strip, joined to the table below it from 640px up. |
 | **Dispatch bar** | The ticket's "Next step": a tarmac bar with the allowed status changes as verbs. The recommended step is the hi-vis button. |
 | **Pagination** | "Showing 21–40 of 87", previous/next, page size. Full-width 44px buttons on phones. |
@@ -223,7 +224,7 @@ address is known; an expired or used link is explained in plain words with a lin
 2. **Lanes** (agents): *Needs triage* · *Assigned to me* · *All active* · *All*. Requesters: *Active* · *All*.
 3. Toolbar: search (title, description or `OPS-…`), status, priority and category filters, "Clear filters".
 4. Table: Reference (mono) · Title (+ category under it) · Status · Priority · Assignee (agents) /
-   Updated. Critical rows carry a red edge. Default sort: recently updated.
+   Updated. Active Critical tickets carry a red edge. Default sort: recently updated.
 5. Pagination.
 
 Requesters see a **"Needs your reply"** pill on tickets that are *Waiting for information*, and a

@@ -32,8 +32,9 @@
   color: var(--color-text-muted);
 }
 
-/* Critical rows carry a 3px edge in the priority colour (6.1:1 or more on every row shade).
-   The priority column still says "Critical" in words, with four bars. */
+/* Critical tickets that are still active carry a 3px edge in the priority colour (6.1:1 or
+   more on every row shade); see hasCriticalEdge. The priority column says "Critical" in words,
+   with four bars, whatever the status. */
 .data-table tr.is-critical td:first-child {
   box-shadow: inset 3px 0 0 var(--priority-critical);
 }

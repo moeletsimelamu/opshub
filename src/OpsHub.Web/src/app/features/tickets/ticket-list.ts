@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-i
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 
-import { ACTIVE_STATUSES, TICKET_PRIORITIES, TicketPriority } from '../../core/api/models';
+import { ACTIVE_STATUSES, TICKET_PRIORITIES, TicketListItem, TicketPriority } from '../../core/api/models';
 import { TicketListParams, TicketsApi } from '../../core/api/tickets-api';
 import { SessionService } from '../../core/auth/session.service';
 import { keepPreviousData, toLoadState } from '../../core/load-state';
@@ -63,6 +63,14 @@ interface ListQuery {
 
 const PAGE_SIZE = 20;
 
+/**
+ * The red edge on a queue row or phone card: Critical tickets that still need work. A resolved
+ * or closed Critical ticket keeps the word Critical in its priority column, but not the edge.
+ */
+export function hasCriticalEdge(ticket: Pick<TicketListItem, 'priority' | 'status'>): boolean {
+  return ticket.priority === 'Critical' && ACTIVE_STATUSES.includes(ticket.status);
+}
+
 @Component({
   selector: 'app-ticket-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,6 +83,7 @@ export class TicketList {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly session = inject(SessionService);
+  protected readonly hasCriticalEdge = hasCriticalEdge;
 
   protected readonly priorities = TICKET_PRIORITIES;
   protected readonly sortOptions = SORT_OPTIONS;

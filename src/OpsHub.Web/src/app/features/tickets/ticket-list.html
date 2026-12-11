@@ -117,7 +117,7 @@
         <tbody>
           @if (state().data; as page) {
             @for (ticket of page.items; track ticket.id) {
-              <tr [class.is-critical]="ticket.priority === 'Critical'">
+              <tr [class.is-critical]="hasCriticalEdge(ticket)">
                 <td class="col-ticket">
                   <span class="ref mono">{{ ticket.reference }}</span>
                   <a class="row-link title" [routerLink]="['/tickets', ticket.id]">{{ ticket.title }}</a>
